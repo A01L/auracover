@@ -7,11 +7,15 @@ files:
   - out/**
   - ui/**
   - package.json
+  - "!out/THIRD-PARTY-LICENSES.txt"
   - "!**/*.{map,d.ts,ts,md}"
   - "!**/node_modules/@stoprocent/*/{src,examples,test,build,patches,include}/**"
   - "!**/prebuilds/{android,darwin,linux,win32-ia32,win32-arm64}*/**"
   - "!**/node_modules/usb/{libusb,src}/**"
   - "!**/node_modules/@stoprocent/*/lib/{win,mac}/src/**"
+extraFiles:
+  - { from: LICENSE, to: LICENSE.txt }
+  - { from: out/THIRD-PARTY-LICENSES.txt, to: THIRD-PARTY-LICENSES.txt }
 asarUnpack:
   - "**/*.node"
 electronLanguages: [en-US, ru]

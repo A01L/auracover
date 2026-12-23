@@ -486,15 +486,16 @@ export function createViews(app) {
             label: "Language", items: Object.entries(LANGUAGES), onInput: value => act("language", value), // окно откроется заново
         });
         return {
-            heights: [304, 170, 210],
+            heights: [278, 196, 210],
             nodes: [
                 [panel(380, el("h2", { style: "margin-bottom:26px" }, t("Settings")),
                     el("div", { class: "row" }, el("span", {}, t("Start with Windows")), autostart),
                     el("p", { style: "margin:18px 0 10px" }, t("When the PC sleeps or shuts down")), exit.node,
                     el("div", { class: "row", style: "margin-top:20px" }, el("span", {}, t("Language")), el("div", { style: "width:200px" }, language.node)))],
                 [panel(380, el("div", { class: "stack" }, el("div", {}, el("h2", {}, t("Auracover on GitHub")),
-                    el("p", { class: "quiet small", style: "margin-top:4px" }, t("By A01L. Source code, new versions and the place to report a bug."))),
-                    el("button", { type: "button", class: "pill solid", onclick: () => act("github") }, t("Open A01L/auracover"))))],
+                    el("p", { class: "quiet small", style: "margin-top:4px" }, t("By A01L. Free software under GPL-3.0, without any warranty. Source code, new versions and bug reports."))),
+                    el("div", { class: "row" }, el("button", { type: "button", class: "pill solid", onclick: () => act("github") }, t("Open A01L/auracover")),
+                        el("button", { type: "button", class: "link small", onclick: () => act("licenses") }, t("Licenses")))))],
                 [panel(380, el("div", { class: "stack" },
                     el("p", {}, el("kbd", {}, "Ctrl"), " ", el("kbd", {}, "Alt"), " ", el("kbd", {}, "P"), t(" turns the lights on and off from any app")),
                     el("p", { class: "quiet small" }, t("You can swing a lamp in this window. Pull it down and it clicks like a cord switch. With several lamps, click one to give it a color of its own.")),

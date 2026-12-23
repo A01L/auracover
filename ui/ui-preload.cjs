@@ -3,7 +3,7 @@ const { contextBridge, ipcRenderer } = require("electron");
 const calls = [
     "state", "mode", "power", "settings", "play-scene", "preview-scene", "save-scene", "delete-scene", "autostart",
     "pair", "cancel-pair", "bluetooth", "discover", "add-device", "add-hub", "remove-hub", "join-zigbee",
-    "lamp", "same-color", "blink", "remove-lamp", "share", "reconnect", "copy", "open-log", "language", "github", "minimize", "close",
+    "lamp", "same-color", "blink", "remove-lamp", "share", "reconnect", "copy", "open-log", "licenses", "language", "github", "minimize", "close",
 ];
 const events = ["state", "live", "show", "step", "sound", "mood", "zones"];
 

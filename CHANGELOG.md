@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.0.1
+
+- Auracover is now licensed under GPL-3.0.
+- The license texts of all bundled libraries are installed with the program and open from Settings.
+
 ## 3.0.0
 
 - Several lamps at once, and a room plan where you drag lamps and the monitor into place.

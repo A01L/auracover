@@ -8,8 +8,8 @@
 
 [![Windows](https://img.shields.io/badge/Windows-10%20·%2011-2f6bff?style=flat-square)](#install)
 [![Protocols](https://img.shields.io/badge/Matter%20·%20Thread%20·%20Zigbee%20·%20Wi--Fi-lamps-ff1fa0?style=flat-square)](#which-lamps-work)
-[![Version](https://img.shields.io/badge/version-3.0.0-ff8a10?style=flat-square)](CHANGELOG.md)
-[![License: MIT](https://img.shields.io/badge/license-MIT-white?style=flat-square)](LICENSE)
+[![Version](https://img.shields.io/badge/version-3.0.1-ff8a10?style=flat-square)](CHANGELOG.md)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-white?style=flat-square)](LICENSE)
 [![Cloud](https://img.shields.io/badge/cloud-0-3ddc97?style=flat-square)](#privacy)
 
 [SmartMood](#smartmood) · [Screen](#the-screen-without-edges) · [Room](#your-room-from-above) · [Lamps](#which-lamps-work) · [Install](#install) · [Inside SmartMood](#inside-smartmood) · [Development](#development)
@@ -122,7 +122,7 @@ Any bulb or strip that can change color and connects in one of these ways:
 | **Zigbee, USB stick** | IKEA, Innr, Aqara, Philips Hue and others | A stick with a Silicon Labs or Texas Instruments chip: Sonoff, SMLIGHT, ConBee |
 | **Zigbee, Hue bridge** | Everything connected to the bridge | A Philips Hue bridge on the same network |
 | **Zigbee2MQTT** | Everything Zigbee2MQTT sees | The address of the MQTT broker |
-| **Regular 2.4 GHz Wi-Fi** | WiZ, Yeelight, LIFX, Govee, WLED | Nothing, the app finds them. Yeelight and Govee need LAN control turned on in their own app |
+| **Regular 2.4 GHz Wi-Fi** | WiZ, Yeelight, LIFX, Govee, WLED | Nothing, the app finds them. Yeelight and Govee need LAN control turned on in their own app. Yeelight lights with a separate colored backlight, such as monitor light bars, are not supported yet |
 | **Tuya and Smart Life** | Lamps of many brands built on Tuya | The local key of the lamp from iot.tuya.com |
 
 <p align="center">
@@ -259,6 +259,7 @@ Good to know:
 - To add a Wi-Fi brand, write a class with `ping()` and `send()` in `src/lamps/wifi.mjs` and register its discovery in `FAMILIES`.
 - Moods and palettes live in `MOODS` in `src/music.mjs`, presets in `SYSTEM_SCENES` in `src/scenes.mjs`.
 - To add a language, copy `src/ru.mjs`, translate the values, and register it in `src/i18n.mjs`: `LANGUAGES`, `DICTIONARIES` and the word forms in `FORMS`.
+- `build/notices.mjs` collects the license texts of all bundled libraries on every build. If it lists a library without its own license file, add the text to `build/licenses/`.
 - Interface images are made from renders: `blender/lamp.py`, then `blender/export.py ui`.
 - App data lives in `%APPDATA%\Auracover`. The `matter` folder holds the lamp keys: without it, the lamps have to be paired again.
 
@@ -270,4 +271,8 @@ Found a bug or have an idea? Open an [issue](https://github.com/A01L/auracover/i
 
 ## License
 
-[MIT](LICENSE) © 2026 A01L. The [Onest](https://github.com/googlefonts/onest) typeface is distributed under the SIL OFL. Lamp brand names belong to their owners, who are not affiliated with this project.
+Copyright © 2026 A01L.
+
+Auracover is free software under the [GNU General Public License, version 3](LICENSE). You may use, study, change and share it, also commercially. If you distribute your own version, you must publish its source code under the same license. The program comes without any warranty.
+
+The licenses of the libraries inside are listed in `THIRD-PARTY-LICENSES.txt` next to the installed program and in **Settings → Licenses**. The [Onest](https://github.com/googlefonts/onest) typeface is distributed under the SIL OFL. Lamp brand names belong to their owners, who are not affiliated with this project.

@@ -752,6 +752,8 @@ function registerIpc() {
         share: id => registry.lamps.get(id).shareCode(),
         copy: text => clipboard.writeText(String(text).slice(0, 200)),
         "open-log": () => shell.openPath(logPath),
+        licenses: () => shell.openPath(app.isPackaged ? path.join(path.dirname(app.getPath("exe")), "THIRD-PARTY-LICENSES.txt")
+            : path.join(app.getAppPath(), "out", "THIRD-PARTY-LICENSES.txt")),
         minimize: () => window?.minimize(),
         close: () => window?.close(),
     };

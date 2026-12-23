@@ -1,7 +1,7 @@
 {
   "name": "auracover",
   "productName": "Auracover",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Room light that follows your screen, your music and your mood",
   "author": "A01L",
   "type": "module",
@@ -31,5 +31,5 @@
     "type": "git",
     "url": "git+https://github.com/A01L/auracover.git"
   },
-  "license": "MIT"
+  "license": "GPL-3.0-only"
 }

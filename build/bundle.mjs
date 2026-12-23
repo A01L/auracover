@@ -1,6 +1,7 @@
 // Склеивает код в несколько файлов: Matter — это тысячи мелких модулей, и по одному они открываются долго
 import { rmSync } from "node:fs";
 import { build } from "esbuild";
+import { writeNotices } from "./notices.mjs";
 
 rmSync("out", { recursive: true, force: true }); // у кусков в имени хэш: старые остались бы в сборке
 
@@ -25,3 +26,5 @@ const [main] = await Promise.all([
     build({ ...common, entryPoints: { ui: "ui-src/main.js", capture: "ui-src/capture.js" }, outdir: "ui", format: "iife", target: "chrome140" }),
 ]);
 for (const [file, { bytes }] of Object.entries(main.metafile.outputs)) console.log(`${Math.round(bytes / 1024)} КБ  ${file}`);
+const { packages, silent } = writeNotices(main.metafile);
+console.log(`Лицензии: ${packages} библиотек${silent.length ? `, без своего файла: ${silent.join(", ")}` : ""}`);
