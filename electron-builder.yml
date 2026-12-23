@@ -1,0 +1,31 @@
+appId: kz.jcs.ambientlamp
+productName: Auracover
+npmRebuild: false
+directories:
+  output: dist
+files:
+  - out/**
+  - ui/**
+  - package.json
+  - "!**/*.{map,d.ts,ts,md}"
+  - "!**/node_modules/@stoprocent/*/{src,examples,test,build,patches,include}/**"
+  - "!**/prebuilds/{android,darwin,linux,win32-ia32,win32-arm64}*/**"
+  - "!**/node_modules/usb/{libusb,src}/**"
+  - "!**/node_modules/@stoprocent/*/lib/{win,mac}/src/**"
+asarUnpack:
+  - "**/*.node"
+electronLanguages: [en-US, ru]
+win:
+  target: [{ target: nsis, arch: [x64] }]
+  icon: build/icon.ico
+nsis:
+  oneClick: true
+  include: build/installer.nsh
+  installerLanguages: [en_US, ru_RU]
+  language: "1033"
+  perMachine: false
+  runAfterFinish: true
+  createDesktopShortcut: true
+  artifactName: AuracoverSetup.exe
+  differentialPackage: false
+publish: null

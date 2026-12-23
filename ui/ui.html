@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'">
+<title>Auracover</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<img class="logo" src="icon.png" alt="" width="64" height="64">
+<nav class="rail" id="rail"></nav>
+
+<section class="hero" id="hero">
+  <canvas id="stage" role="img"></canvas>
+  <div class="plan" id="plan" hidden></div>
+  <header>
+    <h1 id="title"></h1>
+    <p id="status" role="status"></p>
+  </header>
+  <div class="notice" id="notice" role="alert" hidden><p></p><button type="button"></button></div>
+  <div class="now" id="now" hidden><i></i><span></span></div>
+</section>
+<button class="power" id="power" type="button"><svg viewBox="0 0 24 24"><path d="M12 4v8M7.2 7.2a7 7 0 1 0 9.6 0"/></svg></button>
+
+<section class="block dialcard" id="dialcard"></section>
+<section class="block" id="a"></section>
+<section class="block" id="b"></section>
+<section class="block" id="c"></section>
+
+<div class="window-buttons">
+  <button type="button" id="minimize"><svg viewBox="0 0 24 24"><path d="M7 12h10"/></svg></button>
+  <button type="button" id="close"><svg viewBox="0 0 24 24"><path d="m8 8 8 8m0-8-8 8"/></svg></button>
+</div>
+<script src="ui.js"></script>
+</body>
+</html>

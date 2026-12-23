@@ -1,0 +1,35 @@
+{
+  "name": "auracover",
+  "productName": "Auracover",
+  "version": "3.0.0",
+  "description": "Room light that follows your screen, your music and your mood",
+  "author": "A01L",
+  "type": "module",
+  "main": "out/boot.mjs",
+  "scripts": {
+    "bundle": "node build/bundle.mjs",
+    "start": "npm run bundle && electron .",
+    "build": "npm run bundle && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "@stoprocent/noble": "2.8.0",
+    "@serialport/bindings-cpp": "13.0.1"
+  },
+  "devDependencies": {
+    "@matter/main": "0.18.2",
+    "@matter/nodejs": "0.18.2",
+    "@matter/nodejs-ble": "0.18.2",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "mqtt": "5.18.1",
+    "tuyapi": "7.7.2",
+    "zigbee-herdsman": "11.4.2"
+  },
+  "homepage": "https://github.com/A01L/auracover",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/A01L/auracover.git"
+  },
+  "license": "MIT"
+}
